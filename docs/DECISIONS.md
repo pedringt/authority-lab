@@ -703,6 +703,8 @@ Phase 1 makes the store able to represent the reset. No setup UI, Proposal/Decis
   - **Dry runs** say no model was called and nothing was spent.
   - **Where the links come from:** `src/data/agent-runs/provenance.json`. `agent/run.mjs` adds an entry for every new live run. On GitHub it records the run id and the approver, which the workflow reads from the run's approvals. A new run's commit isn't known yet, so its link opens the file's history instead.
   - **A test checks every link.** Each real recording has an entry, and the recordings pointing at a ledger row add up to that row's cost. Where the git history is available, the commit is the one that added the file.
+- **Not listed in search (Paige, 2026-12-29).** `vercel.json` sends `X-Robots-Tag: noindex, nofollow` on every path. The site is shared by link. Don't block crawlers in a `robots.txt`: they have to read the header.
+
 ### Monitoring (roadmap item 6: #48, #49, #50)
 
 - **Restriction rules come from the contract.** Each capability's monitoring rules are derived from its contract's "Automatic restriction" lines, using the number and window the contract checks already require. No separate rule editor. (Decided 2026-10-08.)
